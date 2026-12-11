@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Chúc mừng sinh nhật!</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #442735;
+      --accent: #833b54;
+      --accent-dark: #652741;
+      --paper: #fffaf4;
+      --line: #ebc9c9;
+      --muted: #745565;
+      font-family: system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 5vw, 48px);
+      color: var(--ink);
+      background: #ffffff;
+    }
+    main { width: min(100%, 36rem); }
+    section {
+      padding: clamp(24px, 7vw, 58px);
+      border: 1px solid #fff;
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 20px 70px #743b4420;
+      text-align: center;
+    }
+    h1, h2 {
+      margin: 0 0 1rem;
+      font: 600 clamp(2rem, 7vw, 3.6rem)/1.08 Georgia, serif;
+      overflow-wrap: anywhere;
+    }
+    p { margin: 0.8rem 0; color: var(--muted); line-height: 1.7; }
+    .salutation { color: var(--accent-dark); font-weight: 650; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 1.75rem;
+    }
+    button {
+      min-height: 46px;
+      padding: 0.65rem 1.15rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-dark); }
+    button.secondary { border-color: var(--line); background: transparent; color: var(--accent-dark); }
+    button.secondary:hover { background: #f8e6e1; }
+    :focus-visible { outline: 3px solid #ac5972; outline-offset: 4px; }
+    .memories {
+      width: min(100%, 22rem);
+      margin: 1.25rem auto 0;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      touch-action: pan-y;
+      touch-action: pan-y pinch-zoom;
+      user-select: none;
+    }
+    .memories figure { margin: 0; }
+    .memory-placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 12rem;
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+    }
+    .memories img {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 7px;
+      background: #f8e6e1;
+    }
+    .memories img { display: block; object-fit: contain; }
+    .memories figcaption { padding: 8px 2px 2px; color: var(--muted); font-size: 0.9rem; }
+    #memories .photo-actions { margin-top: 0.8rem; }
+    .cake {
+      position: relative;
+      width: 154px;
+      height: 71px;
+      margin: 65px auto 20px;
+      border-radius: 15px 15px 8px 8px;
+      background: linear-gradient(#f5bac7 0 35%, #b86b82 36% 44%, #f5bac7 45% 68%, #b86b82 69% 77%, #f5bac7 78%);
+      box-shadow: 0 6px 0 5px #f2e1d7;
+    }
+    .candle {
+      position: absolute;
+      left: calc(50% - 5px);
+      bottom: 100%;
+      width: 10px;
+      height: 30px;
+      border-radius: 4px 4px 0 0;
+      background: repeating-linear-gradient(135deg, #fff1d1 0 5px, #d989a1 5px 9px);
+    }
+    .flame {
+      position: absolute;
+      bottom: 34px;
+      left: -2px;
+      width: 14px;
+      height: 23px;
+      border-radius: 70% 45% 55% 55%;
+      background: #ffb64e;
+      box-shadow: 0 0 18px #ffae46;
+      animation: flicker 0.9s ease-in-out infinite alternate;
+      transform-origin: bottom;
+    }
+    @keyframes flicker { to { transform: rotate(8deg) scale(0.88); } }
+    .celebration { color: var(--accent); }
+    .confetti {
+      position: fixed;
+      z-index: 2;
+      top: -1rem;
+      width: 8px;
+      height: 13px;
+      pointer-events: none;
+      animation: fall 1.7s ease-in forwards;
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(620deg); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .flame { animation: none; }
+      .confetti { display: none; }
+    }
+    .music-panel {
+      margin: 0 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border: 1px solid var(--line, #ebc9c9);
+      border-radius: 16px;
+      background: var(--paper, #fffaf4);
+    }
+    .music-panel p { margin: 0; }
+    #music-track { color: var(--ink, #442735); font-weight: 700; }
+    .music-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    .music-controls button { font-size: 0.875rem; }
+    #music-status { flex-basis: 100%; font-size: 0.875rem; }
+    .greeting-stickers {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-inline: 4px;
+    }
+    main:has(#greeting[hidden]) .greeting-stickers { display: none; }
+    .greeting-stickers > img {
+      display: block;
+      width: min(38%, 145px);
+      height: clamp(48px, 12svh, 104px);
+      object-fit: contain;
+    }
+    .greeting-stickers > img:first-child { object-position: left center; }
+    .greeting-stickers > img:last-child { object-position: right center; }
+    .greeting-stickers .sticker-plane {
+      position: absolute;
+      inset-block-start: max(4px, env(safe-area-inset-top, 0px));
+      inset-inline-end: max(clamp(20px, 5vw, 52px), calc((100% - 36rem) / 2 + 4px), env(safe-area-inset-right, 0px));
+      width: min(28vw, 118px);
+      object-position: right top;
+    }
+    .greeting-stickers .sticker-skate { object-position: center; }
+    .greeting-stickers-top { margin-bottom: 4px; }
+    .greeting-stickers-bottom { margin-top: 5px; }
+    #greeting {
+      aspect-ratio: 1;
+      display: grid;
+      align-items: center;
+      padding: 27% 9% 24%;
+      background: #d9f5ff url("./assets/cinna/birthday-frame.jpg") center / 100% 100% no-repeat;
+    }
+    #greeting h1 {
+      margin: 0 0 0.35rem;
+      color: #315975;
+      font-size: clamp(1.85rem, 8vw, 3.4rem);
+    }
+    #greeting p {
+      margin: 0 auto;
+      max-width: 24ch;
+      color: #36596c;
+      font-size: clamp(0.9rem, 3.8vw, 1.05rem);
+      line-height: 1.45;
+    }
+    .greeting-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(4px, 2vw, 10px);
+    }
+    #greeting .greeting-actions { margin-top: clamp(9px, 2.1vw, 15px); }
+    .greeting-heading img {
+      justify-self: end;
+      display: block;
+      width: min(100%, 73px);
+      height: auto;
+    }
+    .music-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    #music-track, .music-controls, .music-volume { grid-column: 1; }
+    .music-sticker {
+      grid-area: 1 / 2 / span 3;
+      width: clamp(46px, 20vw, 84px);
+      height: auto;
+    }
+    .music-volume {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .music-volume input {
+      flex: 1;
+      width: 100%;
+      min-width: 32px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+    .music-volume output {
+      min-width: 3.5ch;
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+    #music-status { grid-column: 1 / -1; }
+    @media (max-width: 540px) and (max-height: 690px) {
+      body { padding-block: 10px; }
+      .greeting-stickers > img { height: clamp(42px, 10svh, 65px); }
+    }
+    #letter {
+      container-type: inline-size;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .letter-accessible {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .letter-sheet {
+      --rule: calc(4.264cqw + 5px);
+      position: relative;
+      height: calc(var(--rule) * 33.14);
+      background: #f8fbff url("./assets/cinna/kuromi-letter.png") center / 100% 100% no-repeat;
+    }
+    .letter-writing {
+      position: absolute;
+      top: calc(var(--rule) * 7.1365 - var(--baseline-offset, 3.1cqw));
+      inset-inline: calc(13.2% - 0.5px);
+      color: #25496c;
+      text-align: left;
+      font-size: var(--letter-font, clamp(13px, 4.5cqw, 24px));
+      line-height: var(--rule);
+      overflow-wrap: anywhere;
+    }
+    .letter-writing p {
+      margin: 0;
+      color: inherit;
+      line-height: inherit;
+    }
+    .letter-writing p + p { margin-top: var(--paragraph-gap, var(--rule)); }
+    .letter-writing p.salutation + p { margin-top: 0; }
+    .letter-writing .letter-justified {
+      text-align: justify;
+      text-align-last: start;
+    }
+    .letter-baseline {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      vertical-align: baseline;
+    }
+    #letter > .actions { margin-top: 12px; }
+    @media (max-width: 540px) {
+      body:has(#letter:not([hidden])) { padding-inline: max(6px, 2vw); }
+    }
+    body.night-mode {
+      isolation: isolate;
+      background: #0a1535;
+    }
+    body.night-mode::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: url("./assets/cinna/starry-night.png") center / cover no-repeat;
+      pointer-events: none;
+    }
+    .sky-toggle {
+      position: absolute;
+      inset-block-start: max(5px, env(safe-area-inset-top, 0px));
+      inset-inline: 0;
+      margin-inline: auto;
+      display: grid;
+      place-items: center;
+      width: clamp(54px, 23vw, 90px);
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      z-index: 1;
+    }
+    .sky-toggle, .sky-toggle:hover { background: transparent; }
+    .sky-toggle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
+      pointer-events: none;
+    }
+    .sky-toggle .sky-moon, .night-mode .sky-toggle .sky-sun { display: none; }
+    .night-mode .sky-toggle .sky-moon {
+      display: block;
+      filter: drop-shadow(0 0 8px #bedfff80);
+    }
+    .night-mode .sky-toggle:focus-visible { outline-color: #bfe4ff; }
+  </style>
+</head>
+<body>
+  <!-- Trình tự mở thiệp được lấy cảm hứng từ Happy Birthday AI v2 của Itz-Murali. -->
+  <main>
+    <div class="greeting-stickers greeting-stickers-top">
+      <img src="./assets/cinna/umbrella.png" alt="" width="1254" height="1254" decoding="async">
+      <button type="button" class="sky-toggle" id="sky-toggle" aria-label="Chế độ ban đêm" aria-pressed="false" title="Chuyển sang nền trời sao">
+        <img class="sky-sun" src="./assets/cinna/sky-sun.png" alt="" decoding="async">
+        <img class="sky-moon" src="./assets/cinna/sky-moon.png" alt="" decoding="async">
+      </button>
+      <img class="sticker-plane" src="./assets/cinna/plane.png" alt="" width="1552" height="1013" decoding="async">
+    </div>
+    <aside class="music-panel" id="music-panel" aria-label="Nhạc nền">
+      <p id="music-track" aria-live="polite"></p>
+      <div class="music-controls">
+        <button class="secondary" type="button" id="music-toggle">Bật nhạc</button>
+        <button class="secondary" type="button" id="music-next">Bài tiếp</button>
+      </div>
+      <div class="music-volume">
+        <label for="music-volume">Âm lượng</label>
+        <input type="range" id="music-volume" min="0" max="100" value="100">
+        <output for="music-volume" id="music-volume-value" aria-hidden="true">100%</output>
+      </div>
+      <img class="music-sticker" src="./assets/cinna/best.gif" alt="" width="370" height="300" loading="lazy" decoding="async">
+      <audio id="background-music" preload="none"></audio>
+      <p id="music-status" role="status" hidden></p>
+    </aside>
+    <section id="greeting" aria-labelledby="greeting-title">
+      <div class="greeting-content">
+        <div class="greeting-heading">
+          <img src="./assets/cinna/yay.gif" alt="" width="498" height="403" decoding="async">
+          <h1 id="greeting-title" tabindex="-1" aria-label="Chúc mừng sinh nhật!">Chúc mừng sinh nhật!</h1>
+        </div>
+        <!-- Sửa tiêu đề và lời mở đầu ở đây. -->
+        <p>Mình có một tấm thiệp nhỏ dành cho bạn.</p>
+        <p>Bấm vào hình mặt trời để đổi nền nhé.</p>
+        <div class="greeting-actions">
+          <button type="button" id="open-card" data-go="letter">Mở thiệp</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="greeting-stickers greeting-stickers-bottom" aria-hidden="true">
+      <img class="sticker-skate" src="./assets/cinna/skate.gif?v=loop" alt="" width="370" height="300" decoding="async">
+      <img src="./assets/cinna/boba.gif" alt="" width="498" height="403" decoding="async">
+    </div>
+
+    <section id="night-note" aria-labelledby="night-note-title" hidden>
+      <h2 id="night-note-title" class="celebration" tabindex="-1">Lời nhắn khuya</h2>
+      <!-- Viết lời nhắn hiện khi mở thiệp từ 00:00 đến trước 06:00. -->
+      <p>Chúc bạn có một đêm thật bình yên.</p>
+      <div class="actions">
+        <button type="button" class="secondary" data-go="greeting">Quay lại</button>
+        <button type="button" data-go="letter">Đọc lá thư</button>
+      </div>
+    </section>
+
+    <section id="letter" aria-labelledby="letter-title" hidden>
+      <h2 id="letter-title" class="letter-accessible" tabindex="-1">Lá thư sinh nhật</h2>
+      <div class="letter-sheet">
+        <div class="letter-writing">
+          <!-- Thay lời mở đầu và các đoạn thư ở đây. -->
+          <p class="salutation">Gửi bạn,</p>
+          <p class="letter-justified">Mình làm tấm thiệp này để gửi bạn một lời chúc riêng trong ngày sinh nhật.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="secondary" id="letter-back" data-go="greeting">Quay lại</button>
+        <button type="button" data-go="memories">Xem ảnh</button>
+      </div>
+    </section>
+
+    <section id="memories" aria-labelledby="memories-title" hidden>
+      <h2 id="memories-title" tabindex="-1">Ảnh kỷ niệm</h2>
+      <div class="memories" id="memory-frame" aria-live="polite">
+        <!-- Thay figure mẫu bằng ảnh của người nhận mới. Mỗi ảnh nằm trong một thẻ
+             <figure> có <img src="duong-dan-anh.jpg" alt="Mô tả ảnh">.
+             Thêm thuộc tính hidden vào các figure sau ảnh đầu tiên. -->
+        <figure>
+          <div class="memory-placeholder">Ảnh kỷ niệm sẽ được thêm tại đây.</div>
+        </figure>
+      </div>
+      <div class="actions photo-actions" id="photo-actions" aria-label="Chuyển ảnh" hidden>
+        <button type="button" class="secondary" id="memory-prev" aria-controls="memory-frame">Ảnh trước</button>
+        <button type="button" class="secondary" id="memory-next" aria-controls="memory-frame">Ảnh tiếp</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="secondary" data-go="letter">Về lá thư</button>
+        <button type="button" data-go="cake">Đến phần thổi nến</button>
+      </div>
+    </section>
+
+    <section id="cake" aria-labelledby="cake-title" hidden>
+      <h2 id="cake-title" tabindex="-1">Ước một điều nhé!</h2>
+      <div class="cake" aria-hidden="true">
+        <div class="candle"><div class="flame" id="flame"></div></div>
+      </div>
+      <p id="candle-message" role="status">Nghĩ về điều bạn mong nhất trong tuổi mới.</p>
+      <div class="actions">
+        <button type="button" class="secondary" data-go="memories">Quay lại</button>
+        <button type="button" id="blow">Thổi nến</button>
+        <button type="button" id="open-wishes" data-go="wishes" hidden>Xem lời chúc</button>
+      </div>
+    </section>
+
+    <section id="wishes" aria-labelledby="wishes-title" hidden>
+      <h2 id="wishes-title" class="celebration" tabindex="-1">Mừng tuổi mới!</h2>
+      <!-- Viết lời chúc sinh nhật ở đây. -->
+      <p>Chúc bạn có một tuổi mới nhiều niềm vui và có thêm thật nhiều kỷ niệm đẹp.</p>
+      <div class="actions">
+        <button type="button" class="secondary" data-go="cake">Quay lại</button>
+        <button type="button" data-go="postscript">Đọc tái bút</button>
+      </div>
+    </section>
+
+    <section id="postscript" aria-labelledby="postscript-title" hidden>
+      <h2 id="postscript-title" class="celebration" tabindex="-1">Tái bút</h2>
+      <!-- Viết tái bút ở đây. -->
+      <p>Cảm ơn bạn đã đọc đến cuối. Chúc mừng sinh nhật!</p>
+      <div class="actions">
+        <button type="button" class="secondary" data-go="wishes">Quay lại lời chúc</button>
+        <button type="button" data-go="greeting" id="restart">Xem lại từ đầu</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const hourAtOpen = new Date().getHours();
+    const screens = document.querySelectorAll('main > section');
+
+    if (hourAtOpen < 6) {
+      document.getElementById('open-card').dataset.go = 'night-note';
+      document.getElementById('letter-back').dataset.go = 'night-note';
+    }
+    const flame = document.getElementById('flame');
+    const blowButton = document.getElementById('blow');
+    const wishesButton = document.getElementById('open-wishes');
+    const candleMessage = document.getElementById('candle-message');
+
+    const tracks = [
+      { title: 'Hai Mươi Hai', file: 'hai mươi hai.m4a' },
+      { title: 'Ai Ngoài Anh', file: 'ai ngoài anh.m4a' },
+      { title: 'Xương Rồng', file: 'Xương rồng.m4a' },
+      { title: 'Không Buông', file: 'Không Buông.m4a' },
+      { title: 'Tìm Em', file: 'tìm em.m4a' },
+    ];
+    const audio = document.getElementById('background-music');
+    const title = document.getElementById('music-track');
+    const toggle = document.getElementById('music-toggle');
+    const status = document.getElementById('music-status');
+    const volumeControl = document.getElementById('music-volume');
+    const volumeValue = document.getElementById('music-volume-value');
+    audio.volume = 0.5;
+    const supportsNativeVolume = audio.volume === 0.5;
+    audio.volume = 1;
+    let audioContext;
+    let volumeGain;
+    let currentTrack = 0;
+    let playbackVersion = 0;
+    let hasOpenedCard = false;
+
+    function setMusicStatus(message) {
+      status.textContent = message;
+      status.hidden = !message;
+    }
+
+    function setTrack() {
+      const track = tracks[currentTrack];
+      title.textContent = track.title;
+      audio.src = './' + encodeURIComponent(track.file);
+      setMusicStatus('');
+    }
+
+    function syncMusicButton() {
+      toggle.textContent = audio.paused ? 'Bật nhạc' : 'Tắt nhạc';
+    }
+
+    function applyMusicVolume() {
+      const percent = Number(volumeControl.value);
+      const fraction = percent / 100;
+      volumeValue.value = percent + '%';
+
+      if (volumeGain) {
+        volumeGain.gain.value = fraction;
+        audio.muted = false;
+      } else if (supportsNativeVolume) {
+        audio.volume = fraction;
+      } else {
+        audio.muted = fraction === 0;
+      }
+    }
+
+    function prepareMusicVolume() {
+      if (supportsNativeVolume) return;
+      const Context = window.AudioContext || window.webkitAudioContext;
+      if (!Context) return;
+
+      if (!audioContext) {
+        try {
+          const context = new Context();
+          const gain = context.createGain();
+          gain.connect(context.destination);
+          context.createMediaElementSource(audio).connect(gain);
+          audioContext = context;
+          volumeGain = gain;
+          applyMusicVolume();
+        } catch {
+          return;
+        }
+      }
+
+      if (audioContext.state !== 'running') audioContext.resume().catch(() => {});
+    }
+
+    volumeControl.addEventListener('input', () => {
+      if (!audio.paused) prepareMusicVolume();
+      applyMusicVolume();
+    });
+
+    function playMusic() {
+      prepareMusicVolume();
+      const version = ++playbackVersion;
+      setMusicStatus('');
+      audio.play().catch((error) => {
+        if (version !== playbackVersion) return;
+        syncMusicButton();
+        const message = error.name === 'NotAllowedError'
+          ? 'Bấm Bật nhạc để nghe.'
+          : 'Bài này chưa phát được. Bạn có thể chọn Bài tiếp.';
+        setMusicStatus(message);
+      });
+    }
+
+    function advanceTrack(shouldPlay) {
+      ++playbackVersion;
+      currentTrack = (currentTrack + 1) % tracks.length;
+      setTrack();
+      if (shouldPlay) playMusic();
+    }
+
+    function openMusic() {
+      if (hasOpenedCard) return;
+      hasOpenedCard = true;
+      if (audio.paused) playMusic();
+    }
+
+    toggle.addEventListener('click', () => {
+      if (audio.paused) {
+        playMusic();
+      } else {
+        ++playbackVersion;
+        audio.pause();
+      }
+    });
+    document.getElementById('music-next').addEventListener('click', () => advanceTrack(!audio.paused));
+    audio.addEventListener('play', syncMusicButton);
+    audio.addEventListener('pause', syncMusicButton);
+    audio.addEventListener('ended', () => advanceTrack(true));
+    audio.addEventListener('error', () => setMusicStatus('Bài này chưa phát được. Bạn có thể chọn Bài tiếp.'));
+    setTrack();
+
+    const letterSection = document.getElementById('letter');
+    const letterWriting = letterSection.querySelector('.letter-writing');
+
+    function fitLetter() {
+      if (letterSection.hidden) return;
+      letterWriting.style.removeProperty('--letter-font');
+      letterWriting.style.setProperty('--paragraph-gap', '0px');
+      const type = window.getComputedStyle(letterWriting);
+      const lineHeight = parseFloat(type.lineHeight);
+      // The 18th original rule crosses the upper edge of the left illustration.
+      const safeRows = 17;
+      const availableHeight = safeRows * lineHeight + 1;
+
+      let fontSize = parseFloat(type.fontSize);
+      while (letterWriting.getBoundingClientRect().height > availableHeight && fontSize > 9) {
+        fontSize -= 0.25;
+        letterWriting.style.setProperty('--letter-font', fontSize + 'px');
+      }
+
+      const linesUsed = Math.round(letterWriting.getBoundingClientRect().height / lineHeight);
+      const spareLines = Math.max(0, safeRows - linesUsed);
+      letterWriting.style.setProperty('--paragraph-gap', spareLines * lineHeight + 'px');
+
+      const baseline = document.createElement('span');
+      baseline.className = 'letter-baseline';
+      baseline.setAttribute('aria-hidden', 'true');
+      letterWriting.firstElementChild.prepend(baseline);
+      const offset = baseline.getBoundingClientRect().top - letterWriting.getBoundingClientRect().top;
+      baseline.remove();
+      letterWriting.style.setProperty('--baseline-offset', offset + 'px');
+    }
+
+    window.addEventListener('resize', fitLetter);
+
+    const memoryFrame = document.getElementById('memory-frame');
+    const memorySlides = document.querySelectorAll('#memory-frame > figure');
+    const previousMemory = document.getElementById('memory-prev');
+    const nextMemory = document.getElementById('memory-next');
+    let memoryIndex = 0;
+    let memorySwipe;
+
+    function showMemory(offset) {
+      memorySlides[memoryIndex].hidden = true;
+      memoryIndex = (memoryIndex + offset + memorySlides.length) % memorySlides.length;
+      memorySlides[memoryIndex].hidden = false;
+    }
+
+    document.getElementById('photo-actions').hidden = memorySlides.length < 2;
+    previousMemory.addEventListener('click', () => showMemory(-1));
+    nextMemory.addEventListener('click', () => showMemory(1));
+
+    memoryFrame.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.pointerType !== 'touch' || memorySlides.length < 2) return;
+      memorySwipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    });
+
+    memoryFrame.addEventListener('pointerup', (event) => {
+      if (!memorySwipe || memorySwipe.id !== event.pointerId) return;
+      const dx = event.clientX - memorySwipe.x;
+      const dy = event.clientY - memorySwipe.y;
+      memorySwipe = undefined;
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy) * 1.25) return;
+      showMemory(dx < 0 ? 1 : -1);
+    });
+
+    memoryFrame.addEventListener('pointercancel', (event) => {
+      if (memorySwipe?.id === event.pointerId) memorySwipe = undefined;
+    });
+
+    const skyToggle = document.getElementById('sky-toggle');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    skyToggle.addEventListener('click', () => {
+      const night = document.body.classList.toggle('night-mode');
+      skyToggle.setAttribute('aria-pressed', String(night));
+      skyToggle.title = night ? 'Trở về nền ban ngày' : 'Chuyển sang nền trời sao';
+      themeColor.content = night ? '#0a1535' : '#ffffff';
+    });
+
+    function celebrate() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const colors = ['#b55177', '#ed9989', '#efb64f', '#8e9e7b'];
+      for (let index = 0; index < 28; index++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti';
+        piece.setAttribute('aria-hidden', 'true');
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.backgroundColor = colors[index % colors.length];
+        piece.style.animationDelay = Math.random() * 0.6 + 's';
+        piece.addEventListener('animationend', () => piece.remove());
+        document.body.append(piece);
+      }
+    }
+
+    document.querySelectorAll('[data-go]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const target = document.getElementById(button.dataset.go);
+        screens.forEach((screen) => { screen.hidden = screen !== target; });
+        if (target === letterSection) fitLetter();
+        target.querySelector('h1, h2').focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+        if (target.id === 'letter' || target.id === 'night-note') openMusic();
+        if (target.id === 'wishes') celebrate();
+      });
+    });
+
+    blowButton.addEventListener('click', () => {
+      flame.hidden = true;
+      candleMessage.textContent = 'Nến đã tắt rồi. Chúc điều ước của bạn thành hiện thực!';
+      blowButton.hidden = true;
+      wishesButton.hidden = false;
+      wishesButton.focus();
+    });
+
+    document.getElementById('restart').addEventListener('click', () => {
+      flame.hidden = false;
+      candleMessage.textContent = 'Nghĩ về điều bạn mong nhất trong tuổi mới.';
+      wishesButton.hidden = true;
+      blowButton.hidden = false;
+      document.querySelectorAll('.confetti').forEach((piece) => piece.remove());
+    });
+  </script>
+</body>
+</html>
