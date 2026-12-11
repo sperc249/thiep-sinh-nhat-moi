@@ -490,7 +490,9 @@
       { title: 'Không Buông', file: 'Không Buông.m4a' },
       { title: 'Tìm Em', file: 'tìm em.m4a' },
     ];
+    const musicBaseUrl = 'https://raw.githubusercontent.com/sperc249/alis/8266286ca2717ff1cbfa2c68f7fa4b13291c400c/';
     const audio = document.getElementById('background-music');
+    audio.crossOrigin = 'anonymous';
     const title = document.getElementById('music-track');
     const toggle = document.getElementById('music-toggle');
     const status = document.getElementById('music-status');
@@ -513,7 +515,7 @@
     function setTrack() {
       const track = tracks[currentTrack];
       title.textContent = track.title;
-      audio.src = './' + encodeURIComponent(track.file);
+      audio.src = musicBaseUrl + encodeURIComponent(track.file);
       setMusicStatus('');
     }
 
