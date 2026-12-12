@@ -250,59 +250,7 @@
       body { padding-block: 10px; }
       .greeting-stickers > img { height: clamp(42px, 10svh, 65px); }
     }
-    #letter {
-      container-type: inline-size;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-    .letter-accessible {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-    .letter-sheet {
-      --rule: calc(4.264cqw + 5px);
-      position: relative;
-      height: calc(var(--rule) * 33.14);
-      background: #f8fbff url("./assets/cinna/kuromi-letter.png") center / 100% 100% no-repeat;
-    }
-    .letter-writing {
-      position: absolute;
-      top: calc(var(--rule) * 7.1365 - var(--baseline-offset, 3.1cqw));
-      inset-inline: calc(13.2% - 0.5px);
-      color: #25496c;
-      text-align: left;
-      font-size: var(--letter-font, clamp(13px, 4.5cqw, 24px));
-      line-height: var(--rule);
-      overflow-wrap: anywhere;
-    }
-    .letter-writing p {
-      margin: 0;
-      color: inherit;
-      line-height: inherit;
-    }
-    .letter-writing p + p { margin-top: var(--paragraph-gap, var(--rule)); }
-    .letter-writing p.salutation + p { margin-top: 0; }
-    .letter-writing .letter-justified {
-      text-align: justify;
-      text-align-last: start;
-    }
-    .letter-baseline {
-      display: inline-block;
-      width: 0;
-      height: 0;
-      vertical-align: baseline;
-    }
-    #letter > .actions { margin-top: 12px; }
-    @media (max-width: 540px) {
-      body:has(#letter:not([hidden])) { padding-inline: max(6px, 2vw); }
-    }
+    .letter { text-align: left; }
     body.night-mode {
       isolation: isolate;
       background: #0a1535;
@@ -401,13 +349,11 @@
     </section>
 
     <section id="letter" aria-labelledby="letter-title" hidden>
-      <h2 id="letter-title" class="letter-accessible" tabindex="-1">Lá thư sinh nhật</h2>
-      <div class="letter-sheet">
-        <div class="letter-writing">
-          <!-- Thay lời mở đầu và các đoạn thư ở đây. -->
-          <p class="salutation">Gửi cô,</p>
-          <p class="letter-justified">Có lẽ là hơi muộn nhưng mong là cô bỏ qua cho em hihi.Nhân ngày đặc biệt của cô em chúc cô vẫn luôn là chính cô, vẫn bước tiếp trên con đường của mình. Chúc cô tuổi mới vẫn cứ khỏe mạnh như vậy, giữ được sự trẻ trung năng lượng, đi thêm được nhiều nơi, có thêm nhiều trải nghiệm vui vẻ hơn nữa, làm những điều mà cô thích.</p>
-        </div>
+      <h2 id="letter-title" tabindex="-1">Lá thư sinh nhật</h2>
+      <div class="letter">
+        <!-- Thay lời mở đầu và các đoạn thư ở đây. -->
+        <p class="salutation">Gửi cô,</p>
+        <p>Có lẽ là hơi muộn nhưng mong là cô bỏ qua cho em hihi.Nhân ngày đặc biệt của cô em chúc cô vẫn luôn là chính cô, vẫn bước tiếp trên con đường của mình. Chúc cô tuổi mới vẫn cứ khỏe mạnh như vậy, giữ được sự trẻ trung năng lượng, đi thêm được nhiều nơi, có thêm nhiều trải nghiệm vui vẻ hơn nữa, làm những điều mà cô thích.</p>
       </div>
       <div class="actions">
         <button type="button" class="secondary" id="letter-back" data-go="greeting">Quay lại</button>
@@ -608,40 +554,6 @@
     audio.addEventListener('error', () => setMusicStatus('Bài này chưa phát được. Bạn có thể chọn Bài tiếp.'));
     setTrack();
 
-    const letterSection = document.getElementById('letter');
-    const letterWriting = letterSection.querySelector('.letter-writing');
-
-    function fitLetter() {
-      if (letterSection.hidden) return;
-      letterWriting.style.removeProperty('--letter-font');
-      letterWriting.style.setProperty('--paragraph-gap', '0px');
-      const type = window.getComputedStyle(letterWriting);
-      const lineHeight = parseFloat(type.lineHeight);
-      // The 18th original rule crosses the upper edge of the left illustration.
-      const safeRows = 17;
-      const availableHeight = safeRows * lineHeight + 1;
-
-      let fontSize = parseFloat(type.fontSize);
-      while (letterWriting.getBoundingClientRect().height > availableHeight && fontSize > 9) {
-        fontSize -= 0.25;
-        letterWriting.style.setProperty('--letter-font', fontSize + 'px');
-      }
-
-      const linesUsed = Math.round(letterWriting.getBoundingClientRect().height / lineHeight);
-      const spareLines = Math.max(0, safeRows - linesUsed);
-      letterWriting.style.setProperty('--paragraph-gap', spareLines * lineHeight + 'px');
-
-      const baseline = document.createElement('span');
-      baseline.className = 'letter-baseline';
-      baseline.setAttribute('aria-hidden', 'true');
-      letterWriting.firstElementChild.prepend(baseline);
-      const offset = baseline.getBoundingClientRect().top - letterWriting.getBoundingClientRect().top;
-      baseline.remove();
-      letterWriting.style.setProperty('--baseline-offset', offset + 'px');
-    }
-
-    window.addEventListener('resize', fitLetter);
-
     const memoryFrame = document.getElementById('memory-frame');
     const memorySlides = document.querySelectorAll('#memory-frame > figure');
     const previousMemory = document.getElementById('memory-prev');
@@ -705,7 +617,6 @@
       button.addEventListener('click', () => {
         const target = document.getElementById(button.dataset.go);
         screens.forEach((screen) => { screen.hidden = screen !== target; });
-        if (target === letterSection) fitLetter();
         target.querySelector('h1, h2').focus({ preventScroll: true });
         window.scrollTo(0, 0);
         if (target.id === 'letter' || target.id === 'night-note') openMusic();
