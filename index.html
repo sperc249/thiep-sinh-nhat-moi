@@ -172,9 +172,8 @@
       width: min(28vw, 118px);
       object-position: right top;
     }
-    .greeting-stickers .sticker-skate { object-position: center; }
     .greeting-stickers-top { margin-bottom: 4px; }
-    .greeting-stickers-bottom { margin-top: 5px; }
+    .greeting-frame:has(#greeting[hidden]) { display: none; }
     #greeting {
       width: min(100%, 26rem);
       margin-inline: auto;
@@ -246,6 +245,40 @@
       body { padding-block: 10px; }
       .greeting-stickers > img { height: clamp(42px, 10svh, 65px); }
     }
+    @supports (width: 1cqh) {
+      @media (max-width: 600px) {
+        body:has(#greeting:not([hidden])) { padding-block: 10px; }
+        main:has(#greeting:not([hidden])) {
+          display: grid;
+          grid-template-rows: auto auto minmax(20rem, 1fr);
+          height: calc(100svh - 20px);
+        }
+        .greeting-stickers > img { height: clamp(44px, 8svh, 66px); }
+        .greeting-stickers .sky-toggle { width: clamp(44px, 8svh, 66px); }
+        main:has(#greeting:not([hidden])) .music-panel {
+          gap: 4px 8px;
+          padding: 6px 10px;
+          margin-bottom: 6px;
+        }
+        .greeting-frame {
+          container-type: size;
+          display: grid;
+          place-items: center;
+        }
+        #greeting {
+          width: min(100%, 26rem, 56.25cqh);
+          border-radius: 16px;
+        }
+        #greeting h1 { font-size: clamp(1.375rem, 5.7vw, 2rem); }
+        #greeting p { font-size: clamp(0.875rem, 3.4vw, 1rem); }
+        .greeting-heading { grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr); }
+      }
+      @media (max-width: 350px) {
+        #greeting h1 { font-size: 1.25rem; }
+        #greeting p { line-height: 1.3; }
+        #greeting .greeting-actions { margin-top: 6px; }
+      }
+    }
     .letter { text-align: left; }
     body.night-mode {
       isolation: isolate;
@@ -315,24 +348,21 @@
       <audio id="background-music" preload="none"></audio>
       <p id="music-status" role="status" hidden></p>
     </aside>
-    <section id="greeting" aria-labelledby="greeting-title">
-      <div class="greeting-content">
-        <div class="greeting-heading">
-          <img src="./assets/cinna/yay.gif" alt="" width="498" height="403" decoding="async">
-          <h1 id="greeting-title" tabindex="-1" aria-label="Chúc mừng sinh nhật!">Chúc mừng sinh nhật!</h1>
+    <div class="greeting-frame">
+      <section id="greeting" aria-labelledby="greeting-title">
+        <div class="greeting-content">
+          <div class="greeting-heading">
+            <img src="./assets/cinna/yay.gif" alt="" width="498" height="403" decoding="async">
+            <h1 id="greeting-title" tabindex="-1" aria-label="Chúc mừng sinh nhật!">Chúc mừng sinh nhật!</h1>
+          </div>
+          <!-- Sửa tiêu đề và lời mở đầu ở đây. -->
+          <p>Một món quá nhỏ gửi tặng cô.</p>
+          <p>Cô đừng đăng lên fb nhé:))</p>
+          <div class="greeting-actions">
+            <button type="button" id="open-card" data-go="letter">Mở thiệp</button>
+          </div>
         </div>
-        <!-- Sửa tiêu đề và lời mở đầu ở đây. -->
-        <p>Một món quá nhỏ gửi tặng cô.</p>
-        <p>Cô đừng đăng lên fb nhé:))</p>
-        <div class="greeting-actions">
-          <button type="button" id="open-card" data-go="letter">Mở thiệp</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="greeting-stickers greeting-stickers-bottom" aria-hidden="true">
-      <img class="sticker-skate" src="./assets/cinna/skate.gif?v=loop" alt="" width="370" height="300" decoding="async">
-      <img src="./assets/cinna/boba.gif" alt="" width="498" height="403" decoding="async">
+      </section>
     </div>
 
     <section id="night-note" aria-labelledby="night-note-title" hidden>
@@ -458,7 +488,7 @@
 
   <script>
     const hourAtOpen = new Date().getHours();
-    const screens = document.querySelectorAll('main > section');
+    const screens = document.querySelectorAll('main > section, .greeting-frame > section');
 
     if (hourAtOpen < 6) {
       document.getElementById('open-card').dataset.go = 'night-note';
