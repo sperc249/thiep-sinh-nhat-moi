@@ -77,14 +77,6 @@
       user-select: none;
     }
     .memories figure { margin: 0; }
-    .memory-placeholder {
-      display: grid;
-      place-items: center;
-      min-height: 12rem;
-      padding: 1rem;
-      text-align: center;
-      color: var(--muted);
-    }
     .memories img {
       width: 100%;
       aspect-ratio: 1;
@@ -365,11 +357,53 @@
     <section id="memories" aria-labelledby="memories-title" hidden>
       <h2 id="memories-title" tabindex="-1">Ảnh kỷ niệm</h2>
       <div class="memories" id="memory-frame" aria-live="polite">
-        <!-- Thay figure mẫu bằng ảnh của người nhận mới. Mỗi ảnh nằm trong một thẻ
-             <figure> có <img src="duong-dan-anh.jpg" alt="Mô tả ảnh">.
-             Thêm thuộc tính hidden vào các figure sau ảnh đầu tiên. -->
         <figure>
-          <div class="memory-placeholder">Ảnh kỷ niệm sẽ được thêm tại đây.</div>
+          <img src="./assets/memories/0.jpg" alt="Ảnh kỷ niệm 1" loading="lazy" decoding="async">
+          <figcaption>1 / 12</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="./assets/memories/1.jpg" alt="Ảnh kỷ niệm 2" loading="lazy" decoding="async">
+          <figcaption>2 / 12</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="./assets/memories/2.jpg" alt="Ảnh kỷ niệm 3" loading="lazy" decoding="async">
+          <figcaption>3 / 12</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="./assets/memories/3.jpg" alt="Ảnh kỷ niệm 4" loading="lazy" decoding="async">
+          <figcaption>4 / 12</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="./assets/memories/4.jpg" alt="Ảnh kỷ niệm 5" loading="lazy" decoding="async">
+          <figcaption>5 / 12</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="./assets/memories/5.jpg" alt="Ảnh kỷ niệm 6" loading="lazy" decoding="async">
+          <figcaption>6 / 12</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="./assets/memories/6.jpg" alt="Ảnh kỷ niệm 7" loading="lazy" decoding="async">
+          <figcaption>7 / 12</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="./assets/memories/7.jpg" alt="Ảnh kỷ niệm 8" loading="lazy" decoding="async">
+          <figcaption>8 / 12</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="./assets/memories/8.jpg" alt="Ảnh kỷ niệm 9" loading="lazy" decoding="async">
+          <figcaption>9 / 12</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="./assets/memories/9.jpg" alt="Ảnh kỷ niệm 10" loading="lazy" decoding="async">
+          <figcaption>10 / 12</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="./assets/memories/10.jpg" alt="Ảnh kỷ niệm 11" loading="lazy" decoding="async">
+          <figcaption>11 / 12</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="./assets/memories/11.jpg" alt="Ảnh kỷ niệm 12" loading="lazy" decoding="async">
+          <figcaption>12 / 12</figcaption>
         </figure>
       </div>
       <div class="actions photo-actions" id="photo-actions" aria-label="Chuyển ảnh" hidden>
