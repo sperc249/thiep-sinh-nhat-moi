@@ -183,8 +183,8 @@
     }
     .birthday-pets img {
       width: auto;
-      height: clamp(66px, 13svh, 130px);
-      max-width: 20%;
+      height: clamp(79.2px, 15.6svh, 156px);
+      max-width: 24%;
       object-fit: contain;
     }
     .greeting-frame:has(#greeting[hidden]),
@@ -302,6 +302,11 @@
         #greeting .greeting-content { margin-inline: -4%; margin-top: 4px; }
         #greeting .greeting-actions { margin-top: 6px; }
       }
+    }
+    @media (max-width: 350px) and (max-height: 600px) {
+      body:has(#greeting:not([hidden])) { padding-block: 4px; }
+      main:has(#greeting:not([hidden])) { height: calc(100svh - 8px); }
+      main:has(#greeting:not([hidden])) .music-panel { padding-block: 4px; }
     }
     .letter { text-align: left; }
     body.night-mode {
