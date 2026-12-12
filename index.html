@@ -205,12 +205,13 @@
       margin-inline: auto;
       aspect-ratio: 33 / 50;
       display: grid;
-      grid-template-columns: 13% minmax(0, 1fr) 13%;
+      grid-template-columns: 17% minmax(0, 1fr) 14%;
       align-items: center;
       padding: 0;
       background: #f3f1ee url("./assets/birthday-cover.jpg") center / 100% 100% no-repeat;
     }
     #greeting .greeting-content { grid-column: 2; }
+    #greeting h1, #greeting p { text-wrap: balance; }
     #greeting h1 {
       margin: 0 0 0.35rem;
       color: #315975;
@@ -311,9 +312,14 @@
         #greeting #open-card { min-height: 40px; padding-block: 6px; }
         #greeting .greeting-heading { gap: 2px; }
         #greeting p { font-size: 0.8125rem; line-height: 1.25; }
-        #greeting .greeting-content { margin-inline: -4%; margin-top: 4px; }
+        #greeting .greeting-content { margin-top: 4px; }
         #greeting .greeting-actions { margin-top: 6px; }
       }
+    }
+    @media (max-width: 600px) and (max-height: 600px) {
+      #greeting h1 { font-size: 1rem; margin-bottom: 2px; }
+      #greeting p { font-size: 0.75rem; line-height: 1.2; }
+      #greeting .greeting-actions { margin-top: 4px; }
     }
     @media (max-width: 350px) and (max-height: 600px) {
       body:has(#greeting:not([hidden])) { padding-block: 4px; }
