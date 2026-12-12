@@ -219,6 +219,8 @@
       grid-area: 1 / 2 / span 3;
       width: clamp(46px, 20vw, 84px);
       height: auto;
+      max-height: 88px;
+      object-fit: contain;
     }
     .music-volume {
       display: flex;
@@ -344,7 +346,7 @@
         <input type="range" id="music-volume" min="0" max="100" value="100">
         <output for="music-volume" id="music-volume-value" aria-hidden="true">100%</output>
       </div>
-      <img class="music-sticker" src="./assets/cinna/best.gif" alt="" width="370" height="300" loading="lazy" decoding="async">
+      <img class="music-sticker" src="./assets/birthday-cat.png" alt="" width="211" height="240" loading="lazy" decoding="async">
       <audio id="background-music" preload="none"></audio>
       <p id="music-status" role="status" hidden></p>
     </aside>
