@@ -173,26 +173,35 @@
       object-position: right top;
     }
     .greeting-stickers-top { margin-bottom: 4px; }
+    .greeting-frame {
+      --pet-height: clamp(79.2px, 15.6svh, 156px);
+      --cover-width: min(100%, 30.25rem);
+      position: relative;
+      margin-bottom: calc(var(--pet-height) + 5px);
+    }
     .birthday-pets {
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      margin-inline: auto;
       display: flex;
       justify-content: space-between;
-      width: 100%;
-      margin-top: 5px;
-      align-items: end;
+      width: var(--cover-width);
       pointer-events: none;
     }
     .birthday-pets img {
       width: auto;
-      height: clamp(79.2px, 15.6svh, 156px);
-      max-width: 24%;
+      height: var(--pet-height);
       object-fit: contain;
     }
-    .greeting-frame:has(#greeting[hidden]),
-    main:has(#greeting[hidden]) .birthday-pets { display: none; }
+    /* Align the visible tips of the hats with the bottom edge. */
+    .birthday-pets img:first-child { transform: translateY(-8.67%); }
+    .birthday-pets img:last-child { transform: translateY(-5.67%); }
+    .greeting-frame:has(#greeting[hidden]) { display: none; }
     #greeting {
-      width: min(100%, 27.5rem);
+      width: var(--cover-width);
       margin-inline: auto;
-      aspect-ratio: 3 / 5;
+      aspect-ratio: 33 / 50;
       display: grid;
       grid-template-columns: 13% minmax(0, 1fr) 13%;
       align-items: center;
@@ -267,7 +276,7 @@
         body:has(#greeting:not([hidden])) { padding-block: 10px; }
         main:has(#greeting:not([hidden])) {
           display: grid;
-          grid-template-rows: auto auto minmax(0, 1fr) auto;
+          grid-template-rows: auto auto minmax(0, 1fr);
           height: calc(100svh - 20px);
         }
         .greeting-stickers > img { height: clamp(44px, 8svh, 66px); }
@@ -278,12 +287,13 @@
           margin-bottom: 6px;
         }
         .greeting-frame {
+          --cover-width: min(100%, 30.25rem, 66cqh);
           container-type: size;
           display: grid;
-          place-items: center;
+          place-items: end center;
         }
+        .birthday-pets img { max-width: 24cqw; }
         #greeting {
-          width: min(100%, 27.5rem, 60cqh);
           border-radius: 16px;
         }
         #greeting h1 { font-size: clamp(1.375rem, 5.7vw, 2rem); }
@@ -392,10 +402,10 @@
           </div>
         </div>
       </section>
-    </div>
-    <div class="birthday-pets" aria-hidden="true">
-      <img src="./assets/hamster.png" alt="" width="169" height="300">
-      <img src="./assets/kitten.png" alt="" width="169" height="300">
+      <div class="birthday-pets" aria-hidden="true">
+        <img src="./assets/hamster.png" alt="" width="169" height="300">
+        <img src="./assets/kitten.png" alt="" width="169" height="300">
+      </div>
     </div>
 
     <section id="night-note" aria-labelledby="night-note-title" hidden>
