@@ -176,16 +176,20 @@
     .greeting-stickers-top { margin-bottom: 4px; }
     .greeting-stickers-bottom { margin-top: 5px; }
     #greeting {
-      aspect-ratio: 1;
+      width: min(100%, 26rem);
+      margin-inline: auto;
+      aspect-ratio: 9 / 16;
       display: grid;
+      grid-template-columns: 13% minmax(0, 1fr) 13%;
       align-items: center;
-      padding: 27% 9% 24%;
-      background: #d9f5ff url("./assets/cinna/birthday-frame.jpg") center / 100% 100% no-repeat;
+      padding: 0;
+      background: #f3f1ee url("./assets/birthday-cover.jpg") center / 100% 100% no-repeat;
     }
+    #greeting .greeting-content { grid-column: 2; }
     #greeting h1 {
       margin: 0 0 0.35rem;
       color: #315975;
-      font-size: clamp(1.85rem, 8vw, 3.4rem);
+      font-size: clamp(1.55rem, 6vw, 2.45rem);
     }
     #greeting p {
       margin: 0 auto;
