@@ -215,13 +215,13 @@
     #greeting h1 {
       margin: 0 0 0.35rem;
       color: #315975;
-      font-size: clamp(1.55rem, 6vw, 2.45rem);
+      font-size: clamp(1.675rem, 6.5vw, 2.65rem);
     }
     #greeting p {
       margin: 0 auto;
       max-width: 24ch;
       color: #36596c;
-      font-size: clamp(0.9rem, 3.8vw, 1.05rem);
+      font-size: clamp(1rem, 4.1vw, 1.125rem);
       line-height: 1.45;
     }
     .greeting-heading {
@@ -230,8 +230,16 @@
       align-items: center;
       gap: clamp(4px, 2vw, 10px);
     }
+    #greeting .greeting-actions {
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      height: calc(var(--pet-height) * 0.91);
+      display: grid;
+      place-items: center;
+    }
     #open-card { transform: scale(0.8); }
-    #greeting .greeting-actions { margin-top: clamp(9px, 2.1vw, 15px); }
+
     .greeting-heading img {
       justify-self: end;
       display: block;
@@ -300,27 +308,27 @@
         #greeting {
           border-radius: 16px;
         }
-        #greeting h1 { font-size: clamp(1.375rem, 5.7vw, 2rem); }
-        #greeting p { font-size: clamp(0.875rem, 3.4vw, 1rem); }
+        #greeting h1 { font-size: clamp(1.5rem, 6.2vw, 2.125rem); }
+        #greeting p { font-size: clamp(0.9375rem, 3.7vw, 1.0625rem); }
         .greeting-heading { grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr); }
       }
       @media (max-width: 350px), (max-width: 600px) and (max-height: 700px) {
-        #greeting h1 { font-size: 1.125rem; }
+        #greeting h1 { font-size: 1.25rem; }
         main:has(#greeting:not([hidden])) .music-controls button {
           padding: 4px 10px;
           min-height: 36px;
         }
         #greeting #open-card { min-height: 40px; padding-block: 6px; }
         #greeting .greeting-heading { gap: 2px; }
-        #greeting p { font-size: 0.8125rem; line-height: 1.25; }
+        #greeting p { font-size: 0.875rem; line-height: 1.25; }
         #greeting .greeting-content { margin-top: 4px; }
-        #greeting .greeting-actions { margin-top: 6px; }
+
       }
     }
     @media (max-width: 600px) and (max-height: 600px) {
-      #greeting h1 { font-size: 1rem; margin-bottom: 2px; }
-      #greeting p { font-size: 0.75rem; line-height: 1.2; }
-      #greeting .greeting-actions { margin-top: 4px; }
+      #greeting h1 { font-size: 1.125rem; margin-bottom: 2px; }
+      #greeting p { font-size: 0.8125rem; line-height: 1.2; }
+
     }
     @media (max-width: 350px) and (max-height: 600px) {
       body:has(#greeting:not([hidden])) { padding-block: 4px; }
