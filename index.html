@@ -174,10 +174,10 @@
     }
     .greeting-stickers-top { margin-bottom: 4px; }
     .greeting-frame {
-      --pet-height: clamp(79.2px, 15.6svh, 156px);
+      --pet-height: clamp(96px, 19.5svh, 195px);
       --cover-width: min(100%, 30.25rem);
       position: relative;
-      margin-bottom: calc(var(--pet-height) + 5px);
+      margin-bottom: calc(var(--pet-height) * 0.91);
     }
     .birthday-pets {
       position: absolute;
@@ -186,7 +186,9 @@
       margin-inline: auto;
       display: flex;
       justify-content: space-between;
-      width: var(--cover-width);
+      width: 90%;
+      height: calc(var(--pet-height) * 0.91);
+      overflow: clip;
       pointer-events: none;
     }
     .birthday-pets img {
@@ -292,7 +294,7 @@
           display: grid;
           place-items: end center;
         }
-        .birthday-pets img { max-width: 24cqw; }
+        .birthday-pets img { max-width: 32cqw; }
         #greeting {
           border-radius: 16px;
         }
